@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: genesisrodriguez-api-deployment
+  namespace: genesisrodriguez-api-ns
+  labels:
+    app: genesisrodriguez-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: genesisrodriguez-api
+  template:
+    metadata:
+      labels:
+        app: genesisrodriguez-api
+    spec:
+      containers:
+        - name: genesisrodriguez-api
+          image: genesis2006/genesisrodriguez-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8085
+          env:
+            - name: APP_ENV
+              valueFrom:
+                configMapKeyRef:
+                  key: APP_ENV
+                  name: genesisrodriguez-api-config
+            - name: APP_VERSION
+              valueFrom:
+                configMapKeyRef:
+                  key: APP_VERSION
+                  name: genesisrodriguez-api-config
+            - name: APP_PORT
+              valueFrom:
+                configMapKeyRef:
+                  key: APP_PORT
+                  name: genesisrodriguez-api-config
+            - name: SECRET_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: genesisrodriguez-api-secret
+            - name: SECRET_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: genesisrodriguez-api-secret
